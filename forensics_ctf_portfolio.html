@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forensics CTF Portfolio – PicoCTF Writeups</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --bg-alt: #12182a;
+      --card: #171e33;
+      --accent: #5ac8fa;
+      --accent-soft: rgba(90, 200, 250, 0.15);
+      --text: #e5e9f0;
+      --muted: #9ca3af;
+      --border: #252b3f;
+      --code-bg: #111827;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.55);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 45%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page { max-width: 960px; margin: 0 auto; padding: 32px 16px 48px; }
+
+    header { text-align: center; margin-bottom: 32px; }
+
+    header h1 {
+      font-size: 2.4rem;
+      margin: 0 0 8px;
+      letter-spacing: 0.04em;
+    }
+
+    header p { margin: 0; color: var(--muted); font-size: 1rem; }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(90deg, rgba(90, 200, 250, 0.2), rgba(56, 189, 248, 0.05));
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .tagline span.icon { font-size: 1rem; }
+
+    .challenges { display: flex; flex-direction: column; gap: 24px; }
+
+    .challenge-card {
+      background: radial-gradient(circle at top left, rgba(90, 200, 250, 0.08), transparent 60%), var(--card);
+      border-radius: var(--radius-lg);
+      padding: 20px 20px 22px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .challenge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .challenge-title { font-size: 1.25rem; margin: 0; display: flex; align-items: center; gap: 8px; }
+
+    .challenge-pill, .platform-pill {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      white-space: nowrap;
+    }
+
+    .challenge-pill { color: var(--muted); }
+    .platform-pill { color: #34d399; border-color: rgba(52, 211, 153, 0.4); }
+
+    .challenge-meta { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+
+    h3 { margin: 16px 0 4px; font-size: 1rem; letter-spacing: 0.04em; text-transform: uppercase; color: #cbd5f5; }
+
+    p { margin: 4px 0 10px; font-size: 0.94rem; }
+
+    .section-block { margin-top: 8px; }
+
+    ul { margin: 4px 0 10px 1.1rem; padding-left: 0; font-size: 0.92rem; }
+    li + li { margin-top: 2px; }
+
+    code {
+      font-family: "JetBrains Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.86rem;
+      background: var(--code-bg);
+      border-radius: 6px;
+      padding: 1px 4px;
+      border: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+      border: 1px solid #020617;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.85);
+    }
+
+    .key-takeaways {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: var(--accent-soft);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    footer {
+      margin-top: 34px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      opacity: 0.9;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page">
+
+    <header>
+      <h1>Forensics CTF Portfolio — PicoCTF Challenge Writeups</h1>
+      <p>Digital forensics, binary repair, and steganography challenges completed in realistic CTF-style environments.</p>
+
+      <!-- Original tagline -->
+      <div class="tagline">
+        <span class="icon">🕵️‍♂️</span>
+        <span>Forensics / Stego / Binary Analysis</span>
+      </div>
+
+      <!-- New PicoCTF tagline -->
+      <div class="tagline" style="margin-top: 10px;">
+        <span class="icon">🎓</span>
+        <span>Completed on PicoCTF PicoGym</span>
+      </div>
+    </header>
+
+    <main class="challenges">
+
+      <!-- Challenge 1 -->
+      <article class="challenge-card">
+        <div class="challenge-header">
+          <h2 class="challenge-title">Hidden in Plainsight</h2>
+          <div style="display:flex; gap:8px;">
+            <div class="challenge-pill">Steganography</div>
+            <div class="platform-pill">PicoCTF</div>
+          </div>
+        </div>
+
+        <div class="challenge-meta">
+          You’re given a seemingly ordinary JPG image. Something is tucked away out of sight inside the file. Your task is to discover and extract the hidden payload.
+        </div>
+
+        <section class="section-block">
+          <h3>Approach</h3>
+          <p>
+            I inspected image metadata using <code>exiftool</code> and discovered a Base64 string:
+          </p>
+          <pre><code>c3RlZ2hpZGU6Y0VGNmVuZHZjbVE9</code></pre>
+
+          <p>Decoding produced:</p>
+          <pre><code>steghide:cEF6endvcmQ=</code></pre>
+
+          <p>
+            The remaining Base64 produced the password:
+          </p>
+          <pre><code>pAzzword</code></pre>
+
+          <p>
+            Using <code>steghide</code>:
+          </p>
+          <pre><code>steghide extract -sf image.jpg -p pAzzword</code></pre>
+          <p>Extracted <code>flag.txt</code> containing the flag.</p>
+        </section>
+
+        <section class="key-takeaways">
+          <h3>Key Takeaways</h3>
+          <ul>
+            <li>Metadata often hides clues or passwords.</li>
+            <li>Multi-layer Base64 encoding is common in CTF stego challenges.</li>
+            <li><code>steghide</code> is a common tool for embedding/extracting hidden data in images.</li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- Challenge 2 -->
+      <article class="challenge-card">
+        <div class="challenge-header">
+          <h2 class="challenge-title">Flag in Flame</h2>
+          <div style="display:flex; gap:8px;">
+            <div class="challenge-pill">Encoded Logs</div>
+            <div class="platform-pill">PicoCTF</div>
+          </div>
+        </div>
+
+        <div class="challenge-meta">
+          A suspiciously large log file contains an enormous block of encoded text instead of normal logs. Decode its contents and uncover the hidden data.
+        </div>
+
+        <section class="section-block">
+          <h3>Approach</h3>
+          <p>
+            The file contained only Base64-valid characters. I decoded the entire file:
+          </p>
+          <pre><code>cat logs.txt | base64 -d &gt; logs.png</code></pre>
+
+          <p>Opening <code>logs.png</code> revealed a hex-encoded string:</p>
+          <pre><code>7069636F4354467B666F72656E736963735F616E616C797369735F69735F616D617A696E675F37383265353563397D</code></pre>
+
+          <p>
+            Converting the hex to ASCII in CyberChef revealed the flag.
+          </p>
+        </section>
+
+        <section class="key-takeaways">
+          <h3>Key Takeaways</h3>
+          <ul>
+            <li>Base64 without padding is still detectable.</li>
+            <li>Large encoded blocks often reconstruct as images or binary files.</li>
+            <li>Images may hide additional encoded layers, such as hex → ASCII.</li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- Challenge 3 -->
+      <article class="challenge-card">
+        <div class="challenge-header">
+          <h2 class="challenge-title">Corrupted File</h2>
+          <div style="display:flex; gap:8px;">
+            <div class="challenge-pill">Binary Repair</div>
+            <div class="platform-pill">PicoCTF</div>
+          </div>
+        </div>
+
+        <div class="challenge-meta">
+          A file appears broken — but a small number of incorrect bytes may be the culprit. Repair the binary and recover the hidden data.
+        </div>
+
+        <section class="section-block">
+          <h3>Approach</h3>
+          <p>
+            Running <code>strings</code> revealed <code>JFIF</code>, indicating a JPEG signature. Inspecting the header showed invalid bytes:
+          </p>
+          <pre><code>5C 78 FF E0 ...</code></pre>
+
+          <p>A valid JPEG must begin with:</p>
+          <pre><code>FF D8 FF E0 ...</code></pre>
+
+          <p>
+            Using <code>hexedit</code>, I replaced:
+          </p>
+          <ul>
+            <li><code>5C → FF</code></li>
+            <li><code>78 → D8</code></li>
+          </ul>
+
+          <p>Renaming the repaired file to <code>.jpg</code> restored the image and revealed the flag.</p>
+        </section>
+
+        <section class="key-takeaways">
+          <h3>Key Takeaways</h3>
+          <ul>
+            <li>File signatures (magic bytes) are essential for identifying file types.</li>
+            <li>JPEGs always start with <code>FF D8</code>.</li>
+            <li>Many corrupted-file challenges only require small byte-level fixes.</li>
+            <li><code>hexedit</code> is ideal for quick binary patching.</li>
+          </ul>
+        </section>
+      </article>
+
+    </main>
+
+    <footer>
+      Challenges completed on <strong>PicoCTF PicoGym</strong>.  
+      Forensics, steganography, and binary repair writeups © 2025.
+    </footer>
+
+  </div>
+</body>
+</html>
